@@ -101,6 +101,35 @@
     .modal-head h2 { font-size: 19px; }
   }
 
+
+  /* 사주 입력 폼 (모달 안) */
+  .saju-form { margin-top: 6px; }
+  .saju-form[hidden] { display: none; }
+  .saju-form .field { padding: 18px 0 4px; border-bottom: 1px solid #b8cce0; }
+  .saju-form .field label.title { display: flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .saju-form .field label.title .no { font-size: 13px; font-weight: 900; color: #f97316; }
+  .saju-form .field .hint { font-size: 15px; color: #4a6b8a; line-height: 1.6; margin: 0 0 10px 26px; }
+  .saju-form .field .hint a { color: #1e3a8a; font-weight: 700; }
+  .saju-form input[type=text], .saju-form textarea { width: calc(100% - 26px); margin-left: 26px; padding: 12px 2px; min-height: 48px; border: none; border-bottom: 2px solid #b8cce0; background: transparent; font: inherit; font-size: 16px; color: #0a2540; outline: none; border-radius: 0; }
+  .saju-form input[type=text]:focus, .saju-form textarea:focus { border-bottom-color: #f97316; }
+  .saju-form input::placeholder, .saju-form textarea::placeholder { color: #7a9ab8; }
+  .saju-form textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+  .saju-form .modes { display: flex; gap: 10px; margin: 6px 0 16px 26px; }
+  .saju-form .modes label { flex: 1; display: block; padding: 14px 16px; border: 1.5px solid #b8cce0; cursor: pointer; background: rgba(219,234,254,0.35); }
+  .saju-form .modes label:has(input:checked) { border-color: #1e3a8a; background: #1e3a8a; color: #fff; }
+  .saju-form .modes input { position: absolute; opacity: 0; }
+  .saju-form .modes .m-name { font-size: 16px; font-weight: 800; }
+  .saju-form .modes .m-desc { font-size: 15px; line-height: 1.55; margin-top: 3px; color: #4a6b8a; }
+  .saju-form .modes label:has(input:checked) .m-desc { color: #b8cce0; }
+  .saju-form button.submit { margin-top: 24px; width: 100%; min-height: 54px; padding: 15px; font: inherit; font-size: 16px; font-weight: 800; color: #fff; background: #f97316; border: none; border-radius: 8px; cursor: pointer; }
+  .saju-form button.submit:hover { background: #ea580c; }
+  .saju-form .saju-msg { margin-top: 12px; font-size: 15px; font-weight: 700; color: #1e3a8a; min-height: 1.5em; text-align: center; }
+  .saju-form .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #b8cce0; font-size: 15px; line-height: 1.75; color: #4a6b8a; }
+  .saju-form .note b { color: #1e3a5f; }
+  @media (max-width: 640px) {
+    .saju-form .modes { flex-direction: column; }
+  }
+
   .onair-note { margin-top: 10px; font-size: 13.5px; color: #4a6b8a; line-height: 1.6; }
 
   .onair-panel { margin-top: 16px; }
@@ -169,6 +198,43 @@
     <div class="modal-meta" id="modalMeta"></div>
     <p class="modal-desc" id="modalDesc"></p>
     <pre class="modal-body" id="modalBody"></pre>
+    <form class="saju-form" id="sajuForm" hidden novalidate>
+      <div class="field">
+        <label class="title" for="sajuPlatform"><span class="no">01</span>플랫폼</label>
+        <p class="hint">방송하는 플랫폼을 적어주세요.</p>
+        <input type="text" id="sajuPlatform" placeholder="치지직 / SOOP 등" required>
+      </div>
+      <div class="field">
+        <label class="title" for="sajuName"><span class="no">02</span>활동명</label>
+        <p class="hint">실명이 아닌 활동명으로 적어주세요.</p>
+        <input type="text" id="sajuName" required>
+      </div>
+      <div class="field">
+        <label class="title" for="sajuContent"><span class="no">03</span>현재 메인 컨텐츠</label>
+        <input type="text" id="sajuContent" placeholder="게임 / 저챗 / 노래 등" required>
+      </div>
+      <div class="field">
+        <label class="title" for="sajuGoal"><span class="no">04</span>2027년 목표나 현재 가진 고민 <span style="color:#7a9ab8;font-weight:700;font-size:14px">선택</span></label>
+        <p class="hint">데뷔예정자 혹은 비방송인인 경우 여기에 기재해 주세요.</p>
+        <input type="text" id="sajuGoal">
+      </div>
+      <div class="field">
+        <label class="title"><span class="no">05</span>모드 선택</label>
+        <div class="modes">
+          <label><input type="radio" name="sajuMode" value="요약본" checked><div class="m-name">요약본</div><div class="m-desc">한 번에 HTML 파일 하나로 받아요.</div></label>
+          <label><input type="radio" name="sajuMode" value="상세본"><div class="m-name">상세본</div><div class="m-desc">3회차로 나눠 깊게 받아요.</div></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="title" for="sajuOrrery"><span class="no">06</span>본인의 사주팔자·자미두수 명반</label>
+        <p class="hint"><a href="http://rath.github.io/orrery/" target="_blank" rel="noopener">orrery에서 사주 조회하기</a> → [AI 해석용 전체 복사]한 내용을 붙여넣어 주세요.</p>
+        <textarea id="sajuOrrery" placeholder="명반 복사 내용을 붙여넣어 주세요" required></textarea>
+      </div>
+      <button type="submit" class="submit">완성된 프롬프트 복사하기</button>
+      <div class="saju-msg" id="sajuMsg" role="status"></div>
+      <p class="note"><b>입력한 내용은 서버로 전송되지 않습니다.</b> 이 브라우저 안에서만 조립돼요.<br>
+      결과물에는 생년월일, 출생 시간, 나이, 실명 등 개인 식별 정보를 다시 적지 않습니다.</p>
+    </form>
     <div class="modal-actions" id="modalActions"></div>
   </div>
 </div>
@@ -320,14 +386,27 @@ function openDetail(id) {
   document.getElementById("modalMeta").textContent = it.date + " · " + it.tags.slice(0, 2).map(function (t) { return "#" + t; }).join(" ");
   document.getElementById("modalDesc").textContent = it.desc;
   var body = document.getElementById("modalBody");
-  if (it.fullText) {
-    body.textContent = it.fullText;
-    body.style.display = "";
-  } else {
+  var sajuForm = document.getElementById("sajuForm");
+  var actions = document.getElementById("modalActions");
+  if (it.id === "saju-2027") {
     body.textContent = "";
     body.style.display = "none";
+    sajuForm.hidden = false;
+    document.getElementById("sajuMsg").textContent = "";
+    actions.innerHTML = "";
+    actions.style.display = "none";
+  } else {
+    sajuForm.hidden = true;
+    actions.style.display = "";
+    if (it.fullText) {
+      body.textContent = it.fullText;
+      body.style.display = "";
+    } else {
+      body.textContent = "";
+      body.style.display = "none";
+    }
+    actions.innerHTML = actionButton(it);
   }
-  document.getElementById("modalActions").innerHTML = actionButton(it);
   document.getElementById("modalBackdrop").hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -335,6 +414,68 @@ function closeDetail() {
   document.getElementById("modalBackdrop").hidden = true;
   document.body.style.overflow = "";
   currentDetailId = null;
+}
+// 사주 폼: 입력값을 채운 ① + fullText의 ② 본문 구간을 조립해 복사
+function sajuPromptBody(fullText) {
+  var start = fullText.indexOf("## ②");
+  var endMark = "### 프롬프트 본문 끝";
+  var end = fullText.indexOf(endMark);
+  if (start === -1 || end === -1) return "";
+  return fullText.slice(start, end + endMark.length);
+}
+document.getElementById("sajuForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var msg = document.getElementById("sajuMsg");
+  var required = [
+    ["sajuPlatform", "플랫폼"],
+    ["sajuName", "활동명"],
+    ["sajuContent", "현재 메인 컨텐츠"],
+    ["sajuOrrery", "사주팔자·자미두수 명반"]
+  ];
+  var missing = [];
+  var firstMissing = null;
+  required.forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (!el.value.trim()) { missing.push(pair[1]); if (!firstMissing) firstMissing = el; }
+  });
+  if (missing.length) {
+    msg.textContent = missing.join(", ") + " 항목을 채워 주세요.";
+    if (firstMissing) firstMissing.focus();
+    return;
+  }
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var modeEl = document.querySelector('input[name="sajuMode"]:checked');
+  var mode = modeEl ? modeEl.value : "요약본";
+  var input = ["## ① 입력 정보 작성란",
+    "- 플랫폼: " + v("sajuPlatform"),
+    "- 활동명: " + v("sajuName"),
+    "- 현재 메인 컨텐츠: " + v("sajuContent"),
+    "- 2027년 목표나 현재 가진 고민: " + (v("sajuGoal") || "(선택)"),
+    "- 모드 선택: " + mode,
+    "- 본인의 사주팔자 자미두수 명반:",
+    v("sajuOrrery")].join("\n");
+  var it = null;
+  for (var i = 0; i < ITEMS.length; i++) {
+    if (ITEMS[i].id === "saju-2027") { it = ITEMS[i]; break; }
+  }
+  var text = input + "\n\n---\n\n" + sajuPromptBody(it.fullText);
+  function okMsg() { msg.textContent = "복사됐어요. 사용하는 AI에 그대로 붙여넣어 주세요."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(okMsg, function () { sajuFallbackCopy(text, msg); });
+  } else {
+    sajuFallbackCopy(text, msg);
+  }
+});
+function sajuFallbackCopy(text, msg) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) {}
+  document.body.removeChild(ta);
+  msg.textContent = ok ? "복사됐어요. 사용하는 AI에 그대로 붙여넣어 주세요." : "복사에 실패했어요. 브라우저 권한을 확인해 주세요.";
 }
 listEl.addEventListener("click", function (e) {
   var btn = e.target.closest(".btn-view");
